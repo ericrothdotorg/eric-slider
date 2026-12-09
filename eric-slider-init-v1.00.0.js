@@ -92,7 +92,7 @@
             adaptiveHeight: false,
             slidesToShow:   2,
             responsive: [
-                { breakpoint: 768, settings: { slidesToShow: 1 } }
+                { breakpoint: 782, settings: { slidesToShow: 1 } }
             ]
         },
 
@@ -104,8 +104,8 @@
             adaptiveHeight: false,
             slidesToShow:   3,
             responsive: [
-                { breakpoint: 992, settings: { slidesToShow: 2 } },
-                { breakpoint: 768, settings: { slidesToShow: 1 } }
+                { breakpoint: 960, settings: { slidesToShow: 2 } },
+                { breakpoint: 782, settings: { slidesToShow: 1 } }
             ]
         },
 
@@ -117,8 +117,8 @@
             adaptiveHeight: false,
             slidesToShow:   4,
             responsive: [
-                { breakpoint: 992, settings: { slidesToShow: 3 } },
-                { breakpoint: 768, settings: { slidesToShow: 2 } },
+                { breakpoint: 960, settings: { slidesToShow: 3 } },
+                { breakpoint: 782, settings: { slidesToShow: 2 } },
                 { breakpoint: 350, settings: { slidesToShow: 1 } }
             ]
         },
@@ -143,8 +143,8 @@
             centerPadding:  '175px',
             slidesToShow:   1,
             responsive: [
-                { breakpoint: 992, settings: { centerPadding: '75px' } },
-                { breakpoint: 768, settings: { centerPadding: '0px' } }
+                { breakpoint: 960, settings: { centerPadding: '75px' } },
+                { breakpoint: 782, settings: { centerPadding: '0px' } }
             ]
         },
 
@@ -175,8 +175,8 @@
         //     autoplay:       false,  // off, even though SHARED turns it on
         //     speed:          800,    // slower transition than the 400ms default
         //     responsive: [
-        //         { breakpoint: 992, settings: { slidesToShow: 2, slidesToScroll: 2 } },
-        //         { breakpoint: 768, settings: { slidesToShow: 1, slidesToScroll: 1 } }
+        //         { breakpoint: 960, settings: { slidesToShow: 2, slidesToScroll: 2 } },
+        //         { breakpoint: 782, settings: { slidesToShow: 1, slidesToScroll: 1 } }
         //     ]
         // }
 
