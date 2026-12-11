@@ -288,4 +288,124 @@
 .layer-content-ninja-services > div,
 .layer-content-industries-served > div { border-radius: 25px; }
 
+/* ── Pre-init Layout — the slider takes its final height before the JS runs ──
+   The FOUC guard (wp_head) only hides a slider with visibility: hidden, so it still takes up
+   space. Without the rules below, all slides of every slider sit below each other until the
+   JS has set them up: The page is then several times taller than it ends up and shrinks a
+   moment later. Anything measured in that moment lands in the wrong place (for example the
+   scroll back to an open accordion after a filter pill, which ended at the footer).
+   Here the slides are laid out like the finished slider instead: One row, as many slides as
+   the profile shows, the same gutters and room for the dots. Keep in step with
+   SLIDER_PROFILES in eric-slider-init (slidesToShow, breakpoints, dots, centerPadding). */
+
+[class*="slideshow-"]:not(.eric-slider-initialized) {
+    --es-show: 1;   /* slidesToShow */
+    --es-gap: 0px;  /* space between two slides (twice the slide margin of the skin) */
+    --es-pad: 0px;  /* centerPadding */
+    --es-dots: 0px; /* dots row: 15px margin + 26px row */
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    overflow: hidden;
+    padding-bottom: var(--es-dots);
+}
+
+[class*="slideshow-"]:not(.eric-slider-initialized) > * {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: calc((100% - 2 * var(--es-pad)) / var(--es-show) - var(--es-gap));
+    max-width: none;
+    margin: 0 calc(var(--es-gap) / 2 + var(--es-pad));
+}
+
+/* One slide at a time: only the first one counts for the height */
+.slideshow-single-item:not(.eric-slider-initialized) > :not(:first-child),
+.slideshow-single-item-fade:not(.eric-slider-initialized) > :not(:first-child),
+.slideshow-single-item-no-dots:not(.eric-slider-initialized) > :not(:first-child),
+.slideshow-single-item-chromeless:not(.eric-slider-initialized) > :not(:first-child),
+.slideshow-multiple-items-center-mode:not(.eric-slider-initialized) > :not(:first-child),
+.slideshow-quotes:not(.eric-slider-initialized) > :not(:first-child) { display: none; }
+
+/* Profiles with dots */
+.slideshow-single-item:not(.eric-slider-initialized),
+.slideshow-single-item-fade:not(.eric-slider-initialized),
+.slideshow-multiple-items:not(.eric-slider-initialized),
+.slideshow-multiple-items-3:not(.eric-slider-initialized),
+.slideshow-multiple-items-4:not(.eric-slider-initialized),
+.slideshow-multiple-items-center-mode:not(.eric-slider-initialized),
+.slideshow-quotes:not(.eric-slider-initialized) { --es-dots: 41px; }
+
+/* Related: its dots have margin-top 25px (Eric Companion CSS): 25px + 24px row */
+.er-related-posts[class*="slideshow-"]:not(.eric-slider-initialized) { --es-dots: 49px; }
+
+/* Related: one dot per card, 30px each (20px button + 2 x 5px margin); when they don't fit in one
+   row, a second row (+24px). n cards (ER_SLIDER_FROM 5 to ER_RELATED_MAX 12) wrap below n x 30px */
+.er-related-posts-container { container-type: inline-size; }
+@container (max-width: 359px) { .er-related-posts:has(> :nth-child(12)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 329px) { .er-related-posts:has(> :nth-child(11)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 299px) { .er-related-posts:has(> :nth-child(10)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 269px) { .er-related-posts:has(> :nth-child(9)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 239px) { .er-related-posts:has(> :nth-child(8)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 209px) { .er-related-posts:has(> :nth-child(7)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 179px) { .er-related-posts:has(> :nth-child(6)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+@container (max-width: 149px) { .er-related-posts:has(> :nth-child(5)):not(.eric-slider-initialized) { --es-dots: 73px; } }
+
+/* Multiple items: slides per row and gutters, as in SLIDER_PROFILES and the skin above */
+.slideshow-multiple-items:not(.eric-slider-initialized),
+.slideshow-multiple-items-3:not(.eric-slider-initialized),
+.slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-gap: 25px; }
+.slideshow-multiple-items:not(.eric-slider-initialized) { --es-show: 2; }
+.slideshow-multiple-items-3:not(.eric-slider-initialized) { --es-show: 3; }
+.slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-show: 4; }
+
+@media (min-width: 600px) and (max-width: 992px) {
+    .slideshow-multiple-items:not(.eric-slider-initialized),
+    .slideshow-multiple-items-3:not(.eric-slider-initialized),
+    .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-gap: 20px; }
+}
+
+@media (max-width: 599px) {
+    .slideshow-multiple-items:not(.eric-slider-initialized),
+    .slideshow-multiple-items-3:not(.eric-slider-initialized),
+    .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-gap: 15px; }
+}
+
+@media (max-width: 959px) {
+    .slideshow-multiple-items-3:not(.eric-slider-initialized) { --es-show: 2; }
+    .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-show: 3; }
+}
+
+@media (max-width: 781px) {
+    .slideshow-multiple-items:not(.eric-slider-initialized),
+    .slideshow-multiple-items-3:not(.eric-slider-initialized) { --es-show: 1; }
+    .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-show: 2; }
+}
+
+@media (max-width: 349px) {
+    .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-show: 1; }
+}
+
+/* Controls in a column: below 782px they leave their absolute place above the slider and sit in
+   the page (skin above: .wp-block-column .eric-slider-controls): 28px buttons + 6px padding */
+@media (max-width: 781px) {
+    .wp-block-column :is(.slideshow-single-item, .slideshow-multiple-items, .slideshow-multiple-items-3,
+    .slideshow-multiple-items-4, .slideshow-multiple-items-center-mode):not(.eric-slider-initialized) { padding-top: 34px; }
+}
+
+/* Vertical: three slides below each other */
+.slideshow-multiple-items-vertical:not(.eric-slider-initialized) { flex-direction: column; }
+.slideshow-multiple-items-vertical:not(.eric-slider-initialized) > * { width: auto; margin: 10px 0; }
+.slideshow-multiple-items-vertical:not(.eric-slider-initialized) > :nth-child(n+4) { display: none; }
+
+/* Center mode: one slide between the side paddings */
+.slideshow-multiple-items-center-mode:not(.eric-slider-initialized) { --es-pad: 175px; }
+
+@media (max-width: 959px) {
+    .slideshow-multiple-items-center-mode:not(.eric-slider-initialized) { --es-pad: 75px; }
+}
+
+@media (max-width: 781px) {
+    .slideshow-multiple-items-center-mode:not(.eric-slider-initialized) { --es-pad: 0px; }
+}
+
 /* ── FOUC Guard — visibility: hidden set in wp_head; .eric-slider-initialized added by JS on init */
