@@ -51,7 +51,7 @@ add_filter('litespeed_optimize_html_excluded_selectors', function($excludes) {
 
 add_action('wp_head', function () {
 	?>
-	<style>
+	<style id="er-slider-hide-css">
 		/* Every slider profile class starts with "slideshow-" (see eric-slider-init), so no list to keep in sync */
 		[class*="slideshow-"]:not(.eric-slider-initialized) {visibility: hidden;}
 	</style>
