@@ -250,7 +250,7 @@
 .slideshow-multiple-items-3 .eric-slider-slide,
 .slideshow-multiple-items-4 .eric-slider-slide { margin: 0 12.5px; }
 
-@media (max-width: 600px) {
+@media (max-width: 599px) {
     .slideshow-multiple-items .eric-slider-list,
     .slideshow-multiple-items-3 .eric-slider-list,
     .slideshow-multiple-items-4 .eric-slider-list { margin: 0 -7.5px; }
@@ -259,7 +259,7 @@
     .slideshow-multiple-items-4 .eric-slider-slide { margin: 0 7.5px; }
 }
 
-@media (min-width: 600px) and (max-width: 992px) {
+@media (min-width: 600px) and (max-width: 959px) {
     .slideshow-multiple-items .eric-slider-list,
     .slideshow-multiple-items-3 .eric-slider-list,
     .slideshow-multiple-items-4 .eric-slider-list { margin: 0 -10px; }
@@ -358,7 +358,7 @@
 .slideshow-multiple-items-3:not(.eric-slider-initialized) { --es-show: 3; }
 .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-show: 4; }
 
-@media (min-width: 600px) and (max-width: 992px) {
+@media (min-width: 600px) and (max-width: 959px) {
     .slideshow-multiple-items:not(.eric-slider-initialized),
     .slideshow-multiple-items-3:not(.eric-slider-initialized),
     .slideshow-multiple-items-4:not(.eric-slider-initialized) { --es-gap: 20px; }
